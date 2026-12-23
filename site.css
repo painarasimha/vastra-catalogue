@@ -123,6 +123,7 @@ h1:not(.name, .crown h1), h2 { font-variation-settings: "opsz" 34; } .mark { fon
 .piece { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); padding: 0 var(--edge); align-items: start; }
 .shots { grid-column: 1 / 8; display: grid; gap: var(--gap); }
 .shots .stage { aspect-ratio: auto; height: calc(100svh - 64px - 1.5rem); min-height: 560px; } .shots .stage.full { height: auto; aspect-ratio: 4 / 5; }
+.shots .stage:has(.scene) { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
 .shots .stage img { filter: drop-shadow(0 20px 22px rgb(20 21 23 / .2)); } .shots .stage img.scene { filter: none; }
 .info { grid-column: 8 / 13; position: sticky; top: 64px; padding: 1.5rem 0 2rem clamp(1rem, 3vw, 3.5rem); }
 .info .price { font: 400 var(--t-l)/1 var(--display); margin-top: 1.1rem; }
