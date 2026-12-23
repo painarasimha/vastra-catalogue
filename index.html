@@ -8,45 +8,41 @@
 <meta property="og:title" content="Vastra | Jeans, shirts, linen and formals">
 <meta property="og:description" content="Jeans, shirts, polos, linen pants and formals. Browse the shop’s catalogue, then come and try them on.">
 <!-- Change this address if the site moves to its own domain. -->
-<meta property="og:image" content="https://painarasimha.github.io/vastra-catalogue/img/share.jpg">
+<meta property="og:image" content="https://painarasimha.github.io/vastra-catalogue/img/share.jpg?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Delete the next line when the real products are in, so Google can list the shop. -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4b52e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'%3E%3Cpath fill='%23f4b52e' d='M0 0h1v5H0z'/%3E%3Cpath fill='%23ea5138' d='M1 0h1v5H1z'/%3E%3Cpath fill='%23b5d0ec' d='M2 0h1v5H2z'/%3E%3Cpath fill='%231d6a49' d='M3 0h1v5H3z'/%3E%3Cpath fill='%23f2a7b6' d='M4 0h1v5H4z'/%3E%3C/svg%3E">
-<link rel="preload" href="font/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<!-- after changing site.css, app.js or a photo, raise every v= number (here and in app.js) so returning visitors get the new files -->
-<link rel="stylesheet" href="site.css?v=2">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141517'/%3E%3Cpath fill='%23fff' d='M5 7h10v.8h-2.300L18 21l4.600-13.200H20V7h7v.8h-2.900L17 27h-1.400L8 7.800H5z'/%3E%3C/svg%3E">
+<link rel="preload" href="font/bodoni-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- after changing site.css, app.js, store.js or a photo, raise every v= number (here and in app.js) so returning visitors get the new files -->
+<link rel="stylesheet" href="site.css?v=3">
 </head>
-<body class="home">
+<body>
 <a class="skip" href="#main">Skip to the clothes</a>
-<header class="top"><span class="wide">On our racks now</span><nav aria-label="Main"><a class="line" href="catalogue.html">See it all</a><a class="line wide" href="index.html#wear">What to wear</a><a class="line" href="index.html#visit">Visit</a></nav></header>
+<header class="top"><nav aria-label="Racks"><a href="catalogue.html" data-cat="">All</a><a href="catalogue.html?cat=jeans" data-cat="jeans">Jeans</a><a href="catalogue.html?cat=shirts" data-cat="shirts">Shirts</a><a href="catalogue.html?cat=polos" data-cat="polos">Polos</a><a href="catalogue.html?cat=linen" data-cat="linen">Linen</a><a href="catalogue.html?cat=formals" data-cat="formals">Formals</a></nav><a class="go" href="index.html#visit">Visit us</a></header>
 <main id="main">
-<section class="rolls">
-<h1 data-name>Vastra</h1>
-<ul>
-  <li class="marigold"><a href="catalogue.html?cat=jeans"><span class="paper"></span><img src="img/j-mid.webp?v=2" alt="" style="--h:72%;--b:1%;--r:-4deg;--x:6%;--mh:66%;--mb:3%;--mr:24deg;--mx:24%"><span class="lip">Jeans<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
-  <li class="tomato"><a href="catalogue.html?cat=shirts"><span class="paper"></span><img src="img/s-navy.webp?v=2" alt="" style="--h:52%;--b:14%;--r:3deg;--mh:122%;--mb:5%;--mr:5deg;--mx:3%"><span class="lip">Shirts<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
-  <li class="sky"><a href="catalogue.html?cat=polos"><span class="paper"></span><img src="img/p-black.webp?v=2" alt="" style="--h:72%;--b:0;--mh:140%;--mb:0;--mx:25%"><span class="lip">Polos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
-  <li class="leaf"><a href="catalogue.html?cat=linen"><span class="paper"></span><img src="img/l-sand.webp?v=2" alt="" style="--h:57%;--b:10%;--r:7deg;--mh:118%;--mb:6%;--mr:9deg;--mx:5%"><span class="lip">Linen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
-  <li class="pink"><a href="catalogue.html?cat=formals"><span class="paper"></span><img src="img/f-navy.webp?v=2" alt="" style="--h:71%;--b:0;--mh:142%;--mb:0;--mx:20%"><span class="lip">Formals<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
-</ul>
+<h1 class="name" data-name>Vastra</h1>
+<section class="cov">
+<p>The shirt that goes everywhere.</p>
+<figure><a href="piece.html?id=s-stripe"><img class="cover" src="img/ph-s-stripe.webp?v=3" alt="A man buttoning a brick and cream striped shirt" fetchpriority="high"></a></figure>
+<div>Brick and cream stripes, cut easy. One of <span data-count=""></span> pieces on the racks now.<br><a class="line" href="catalogue.html">Open the catalogue</a></div>
 </section>
-<ul class="wall" id="wall" aria-label="A few pieces from the racks"></ul>
-<a class="all" href="catalogue.html"><span id="all">See everything</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
-<section class="wear sky" id="wear"><div><h2>Where are you going?</h2><ul class="occ"></ul><p class="occ-line" aria-live="polite"></p></div><ul class="outfit"></ul></section>
-<section class="visit tomato" id="visit">
-<h2>Come and try it on.</h2>
-<div class="visit-row"><div><p>There is no checkout here. Save what you like, ask if your size is in, and we take it from there.</p><button class="btn" data-ask>Message us on WhatsApp</button></div>
+<section class="spread">
+<a class="tall" href="catalogue.html?cat=linen"><img class="cover" src="img/ph-linen-window.webp?v=3" alt="A man in white linen looking out of a window at the sea" loading="lazy"></a>
+<div class="side"><h2>Linen, for when it is <em>too hot</em> for anything else</h2><a class="small" href="piece.html?id=s-blue"><img class="cover" src="img/ph-s-blue.webp?v=3" alt="Pale blue band collar linen shirt on a hanger" loading="lazy"></a><p>Band collars, drawstrings and room to move.<a class="line" href="catalogue.html?cat=linen">See the linen</a></p></div>
+</section>
+<ul class="racks" aria-label="The five racks"><li><a href="catalogue.html?cat=jeans"><img src="img/j-indigo.webp?v=3" alt="" loading="lazy"><span>Jeans<small data-count="jeans"></small></span></a></li><li><a href="catalogue.html?cat=shirts"><img src="img/s-navy.webp?v=3" alt="" loading="lazy"><span>Shirts<small data-count="shirts"></small></span></a></li><li><a href="catalogue.html?cat=polos"><img src="img/p-black.webp?v=3" alt="" loading="lazy"><span>Polos<small data-count="polos"></small></span></a></li><li><a href="catalogue.html?cat=linen"><img src="img/l-sand.webp?v=3" alt="" loading="lazy"><span>Linen<small data-count="linen"></small></span></a></li><li><a href="catalogue.html?cat=formals"><img src="img/f-green.webp?v=3" alt="" loading="lazy"><span>Formals<small data-count="formals"></small></span></a></li></ul>
+<section class="wear" id="wear"><div><h2>Where are you going?</h2><div><ul class="occ"></ul><p class="occ-line" aria-live="polite"></p></div></div><ul class="outfit"></ul></section>
+<section class="visit" id="visit">
+<figure><img class="cover" src="img/ph-rack.webp?v=3" alt="Jackets hanging on a copper rail" loading="lazy"></figure>
+<div><div><h2>Come and try it on</h2><p>There is no checkout here. Save what you like, ask if your size is in, and we take it from there.</p><button class="btn" data-ask>Message us on WhatsApp</button></div>
 <dl class="facts"><div><dt>Address</dt><dd data-fact="address"></dd></div><div><dt>Open</dt><dd data-fact="hours"></dd></div><div><dt>Phone</dt><dd data-fact="phone"></dd></div></dl></div>
 </section>
 </main>
-<footer>
-<nav class="strip" aria-label="Racks"><a class="marigold" href="catalogue.html?cat=jeans">Jeans</a><a class="tomato" href="catalogue.html?cat=shirts">Shirts</a><a class="sky" href="catalogue.html?cat=polos">Polos</a><a class="leaf" href="catalogue.html?cat=linen">Linen</a><a class="pink" href="catalogue.html?cat=formals">Formals</a></nav>
-<p class="note" data-sample>Preview: the shop name, pieces, fabrics, sizes and photos are samples until the shop adds its own.</p>
-</footer>
-<noscript><p class="note">Please turn on JavaScript to browse the catalogue.</p></noscript>
-<script src="js/store.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<footer class="foot-of-page"><a class="line" href="index.html#visit">Visit us</a><p data-sample>Preview: the shop name, pieces, fabrics, sizes and photos are samples until the shop adds its own.</p></footer>
+<noscript><p>Please turn on JavaScript to browse the catalogue.</p></noscript>
+<script src="js/store.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

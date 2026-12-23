@@ -1,7 +1,7 @@
 # Photo sources
 
 Stand-in photos from Unsplash, used under the Unsplash License (free for commercial use, no credit required).
-Replace each one with the shop's own photo of the same name, 1100 x 1375 pixels, plus a `-s` copy at 560 x 700.
+Replace each one with the shop's own photo of the same name: a see-through cut-out 1400 pixels tall, plus a `-s` copy 640 pixels tall.
 
 | File | Photographer | Source |
 | --- | --- | --- |
@@ -29,7 +29,9 @@ Replace each one with the shop's own photo of the same name, 1100 x 1375 pixels,
 | `f-white.webp` | Nimble Made | https://unsplash.com/photos/person-holding-white-button-up-shirt-Jf7JqVazm-4 |
 | `f-teal.webp` | Hermes Rivera | https://unsplash.com/photos/person-in-blue-denim-jeans-and-black-leather-shoes-owF6bg7lrUI |
 | `f-suit.webp` | otabek xatipov | https://unsplash.com/photos/man-in-a-black-double-breasted-suit-and-tie-gtqZEFBJeq8 |
+| `ph-linen-window.webp` | Anastase Maragos | https://unsplash.com/photos/man-in-white-looks-at-ocean-view-cat-on-windowsill-2gGjVOXq1P4 |
+| `ph-rack.webp` | Yasamine June | https://unsplash.com/photos/a-rack-of-clothes-hanging-on-a-wall-iV08-pfH2NQ |
 
-Every photo has been cut out of its original background.
+The product photos have been cut out of their original backgrounds. Files starting `ph-` are the full photos, 1500 pixels wide; `ph-<id>` comes from the same source as `<id>`.
 
-Maker labels on six garments were blanked out in these copies (j-indigo, j-mid, j-black, j-dark, f-white, s-oxford).
+Maker labels on six garments were blanked out in these copies (j-indigo, j-mid, j-black, j-dark, f-white, s-oxford). In ph-l-tan the logos on the shirt and sunglasses were removed.

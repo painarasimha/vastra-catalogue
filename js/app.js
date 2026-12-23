@@ -32,16 +32,35 @@
   }
 
   /* ---- markup ---- */
+  var V = "?v=3", SC = window.SCENES || {};   /* raise v after changing a photo */
   function pose(p) { return p.pose === "top" ? "pose-top" : p.pose; }
+  function alt(p) { return ' alt="' + p.name + " in " + p.colour.toLowerCase() + '"'; }
   function pic(p, big, eager) {
-    return '<img src="img/' + p.id + (big ? "" : "-s") + '.webp?v=2"' + (big ? "" : ' srcset="img/' + p.id + '-s.webp?v=2 1x, img/' + p.id + '.webp?v=2 2x"') +
-      ' alt="' + p.name + " in " + p.colour.toLowerCase() + '"' + (eager ? "" : ' loading="lazy"') + ">";
+    return '<img src="img/' + p.id + (big ? "" : "-s") + ".webp" + V + '"' + (big ? "" : ' srcset="img/' + p.id + "-s.webp" + V + " 1x, img/" + p.id + ".webp" + V + ' 2x"') + alt(p) + (eager ? "" : ' loading="lazy"') + ">";
   }
+  function scene(p, eager) { return '<img class="scene" src="img/ph-' + p.id + ".webp" + V + '" style="--at:' + SC[p.id] + '"' + alt(p) + (eager ? "" : ' loading="lazy"') + ">"; }
   function text(p) { return "<b>" + p.name + "</b><i>" + p.colour + (p.price ? ", " + p.price : "") + "</i>"; }
-  function tile(p, i, big, paper) {
-    return '<li class="tile ' + (paper || p.paper) + " " + pose(p) + (big ? " big" : "") + '" data-id="' + p.id + '"><a href="' + href(p) + '"><span class="stage">' + pic(p, big, i < 4) +
+  function tile(p, i, big) {
+    var full = SC[p.id] && (big || p.pose === "foot");
+    return '<li class="tile ' + pose(p) + (big ? " big " + big : "") + (full ? " has-scene" : "") + '" data-id="' + p.id + '"><a href="' + href(p) + '"><span class="stage">' + (full ? scene(p, i < 5) : pic(p, big, i < 5)) +
       '</span><span class="say">' + text(p) + '</span></a><button class="keep" data-save="' + p.id + '" aria-pressed="' + isSaved(p.id) +
       '" aria-label="Save ' + p.name + ", " + p.colour + '">' + MARK + "</button></li>";
+  }
+  /* lay the rack out like magazine pages: large pieces beside groups of four, with no gaps left over */
+  function pages(list) {
+    var n = list.length, want = n === 3 ? 0 : n % 4 || (n >= 12 ? 4 : 0);
+    var order = Object.keys(SC), bigs = list.slice().sort(function (a, b) { var x = order.indexOf(a.id), y = order.indexOf(b.id); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }).slice(0, want);
+    var small = list.filter(function (p) { return bigs.indexOf(p) < 0; });
+    var beside = Math.min(bigs.length, Math.floor(small.length / 4)); if ((bigs.length - beside) % 2 && beside) beside--;
+    var out = [], four = function () { small.splice(0, 4).forEach(function (p) { out.push([p, ""]); }); };
+    for (var k = 0; k < beside; k++) {
+      var b = bigs.shift();
+      if (k % 2) { var two = small.splice(0, 2); two.forEach(function (p) { out.push([p, ""]); }); out.push([b, "right"]); small.splice(0, 2).forEach(function (p) { out.push([p, ""]); }); }
+      else { out.push([b, "left"]); four(); }
+      if (k === 1 && small.length > (bigs.length) * 4) four();
+    }
+    bigs.forEach(function (p) { out.push([p, "pair"]); }); while (small.length) four();
+    return out.map(function (x, i) { return tile(x[0], i, x[1]); }).join("");
   }
 
   /* ---- enquiries ---- */
@@ -68,7 +87,7 @@
   function drawList() {
     $("ul", drawer).innerHTML = saved.map(function (id) {
       var p = find(id);
-      return '<li><a class="stage ' + p.paper + '" href="' + href(p) + '" tabindex="-1" aria-hidden="true">' + pic(p) + '</a><a href="' + href(p) + '">' + text(p) +
+      return '<li><a class="stage" href="' + href(p) + '" tabindex="-1" aria-hidden="true">' + pic(p) + '</a><a href="' + href(p) + '">' + text(p) +
         '</a><button data-drop="' + id + '" aria-label="Remove ' + line(p) + '">Remove</button></li>';
     }).join("");
     $(".none", drawer).hidden = saved.length > 0;
@@ -100,32 +119,30 @@
     /* carry the photo across to the product page */
     var a = e.target.closest(".tile a, .outfit a");
     if (a && !calm && !e.metaKey && !e.ctrlKey) {
-      $$(".tile img, .outfit img, .piece .stage img").forEach(function (x) { x.style.viewTransitionName = ""; });
+      $$(".tile img, .outfit img, .shots img").forEach(function (x) { x.style.viewTransitionName = ""; });
       $("img", a).style.viewTransitionName = "piece";
     }
   });
   addEventListener("pageshow", function (e) { if (e.persisted) $$(".tile img, .outfit img").forEach(function (x) { x.style.viewTransitionName = ""; }); });
 
   /* ---- home ---- */
-  if ($(".rolls")) {
-    /* any shop name fills the width of the paper */
-    var fit = function () {
-      var h = $(".rolls h1"); h.style.fontSize = "";
+  if ($(".name")) {
+    /* any shop name fills the width of the page */
+    var h = $(".name"), fit = function () {
+      h.style.fontSize = "";
       if (S.name === "Vastra") return;
       var g = document.createRange(); g.selectNodeContents(h);
-      var size = parseFloat(getComputedStyle(h).fontSize), w = g.getBoundingClientRect().width;
-      h.style.fontSize = Math.min(size * innerWidth * .97 / w, innerWidth * .34, innerHeight * .58) + "px";
+      h.style.fontSize = Math.min(parseFloat(getComputedStyle(h).fontSize) * innerWidth * .94 / g.getBoundingClientRect().width, innerWidth * .4) + "px";
+      $(".cov").style.marginTop = parseFloat(h.style.fontSize) * -.077 + "px";   /* the photo overlaps short and long names by the same share */
     };
     fit(); document.fonts.ready.then(fit); addEventListener("resize", fit);
-    $("#all").textContent = "See all " + window.PIECES.length + " pieces";
-    $("#wall").innerHTML = pick(window.WALL).map(function (p, i) { return tile(p, 9, i === 0 || i === 5); }).join("");
+    $$("[data-count]").forEach(function (e) { var c = e.dataset.count; e.textContent = c ? P.filter(function (p) { return p.cat === c; }).length : P.length; });
     var occ = $(".occ"), out = $(".outfit"), band = $(".wear"), looks = window.OCCASIONS.filter(function (o) { return pick(o.pieces).length; });
     band.hidden = !looks.length;
     occ.innerHTML = looks.map(function (o, i) { return '<li><button data-i="' + i + '">' + o.name + "</button></li>"; }).join("");
     var wear = function (i) {
       var o = looks[i];
       $$("button", occ).forEach(function (b, n) { b.setAttribute("aria-pressed", n === i); });
-      band.className = "wear " + o.paper;
       $(".occ-line").textContent = o.line;
       out.innerHTML = pick(o.pieces).map(function (p) { return '<li class="' + pose(p) + '"><a href="' + href(p) + '" aria-label="' + p.name + ", " + p.colour + '">' + pic(p, true) + "</a></li>"; }).join("");
     };
@@ -138,31 +155,24 @@
   if (grid) {
     var q = new URLSearchParams(location.search);
     var st = { cat: C[q.get("cat")] ? q.get("cat") : "", shade: SH[q.get("colour")] ? q.get("colour") : "" };
-    var STAR = { "": "j-indigo", jeans: "j-mid", shirts: "s-navy", polos: "p-black", linen: "l-sand", formals: "f-navy" };
     var inCat = function (c) { return P.filter(function (p) { return !c || p.cat === c; }); };
-    $(".tabs").innerHTML = [""].concat(Object.keys(C)).map(function (c) {
-      return '<button class="' + (c ? C[c].paper : "") + '" data-cat="' + c + '">' + (c ? C[c].name : "Everything") + "<span>" + inCat(c).length + "</span></button>";
-    }).join("");
-    $(".shades").innerHTML = "<span>Colour</span>" + Object.keys(SH).map(function (s) {
+    var tabs = $$(".top nav a");
+    $(".shades").innerHTML = Object.keys(SH).map(function (s) {
       return '<button class="shade" data-shade="' + s + '" title="' + s + '" aria-label="' + s + '" style="--c:' + SH[s] + '"><i></i></button>';
     }).join("");
     var draw = function () {
       var pool = inCat(st.cat), list = pool.filter(function (p) { return !st.shade || p.shade === st.shade; });
-      $$(".tabs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cat === st.cat); });
+      tabs.forEach(function (b) { if (b.dataset.cat === st.cat) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
       $$(".shade").forEach(function (b) {
         var on = b.dataset.shade === st.shade;
         b.setAttribute("aria-pressed", on);
         b.disabled = !on && !pool.some(function (p) { return p.shade === b.dataset.shade; });
       });
-      var top = $(".crown"), star = pool[0] && pool.find(function (p) { return p.id === STAR[st.cat]; }) || pool[0], word = st.cat ? C[st.cat].name.replace(" pants", "") : "All of it";
-      top.className = "crown " + (st.cat ? C[st.cat].paper : "tomato") + (word.length > 6 ? " long" : "");
-      $("h1").textContent = word;
-      $("img", top).src = "img/" + star.id + ".webp?v=2";
-      $("img", top).className = star.pose === "foot" ? "foot-pose" : "";
-      grid.className = "wall " + (st.cat ? C[st.cat].paper : "") + (list.length % 4 && (list.length % 3 === 0 || list.length === 5) ? " three" : "");
-      $(".sift p").textContent = st.cat ? C[st.cat].line : "Every piece in the shop. Save what you like and ask us about it.";
+      $("h1").textContent = st.cat ? C[st.cat].name.replace(" pants", "") : "All of it";
+      $(".words").textContent = st.cat ? C[st.cat].line : "Every piece in the shop. Save what you like and ask us about it.";
+      grid.className = "wall" + (list.length === 3 ? " three" : "");
       document.title = (st.cat ? C[st.cat].name : "Catalogue") + " | " + S.name;
-      grid.innerHTML = list.map(function (p, i) { return tile(p, i, false, st.cat && C[st.cat].paper); }).join("");
+      grid.innerHTML = pages(list);
       $(".result").textContent = list.length + (list.length === 1 ? " piece" : " pieces") + (st.shade ? " in " + st.shade.toLowerCase() : "");
       $(".empty").hidden = list.length > 0;
       grid.hidden = !list.length;
@@ -172,20 +182,22 @@
       if (st.cat) u.set("cat", st.cat);
       if (st.shade) u.set("colour", st.shade);
       try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "")); } catch (e) {}
-      var top = scrollY, start = $(".crown").offsetHeight;
-      var jump = function () { draw(); if (top > start) scrollTo({ top: start, behavior: "instant" }); };
+      var jump = function () { draw(); if (scrollY > $(".crown").offsetHeight) scrollTo({ top: 0, behavior: "instant" }); };
       if (document.startViewTransition && !calm) document.startViewTransition(jump); else jump();
     };
-    $(".cat").addEventListener("click", function (e) {
-      var b = e.target.closest("[data-cat], [data-shade]"); if (!b) return;
-      if ("cat" in b.dataset) { st.cat = b.dataset.cat; if (st.shade && !inCat(st.cat).some(function (p) { return p.shade === st.shade; })) st.shade = ""; b.scrollIntoView({ block: "nearest", inline: "center" }); }
-      else st.shade = st.shade === b.dataset.shade ? "" : b.dataset.shade;
+    /* the racks in the page head switch in place here */
+    $(".top nav").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cat]"); if (!b || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); st.cat = b.dataset.cat;
+      if (st.shade && !inCat(st.cat).some(function (p) { return p.shade === st.shade; })) st.shade = "";
       go();
+    });
+    $(".shades").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-shade]"); if (!b) return;
+      st.shade = st.shade === b.dataset.shade ? "" : b.dataset.shade; go();
     });
     $(".empty .btn").addEventListener("click", function () { st.shade = ""; go(); });
     draw();
-    var act = $('.tabs [aria-pressed=true]'), tabs = $(".tabs");
-    tabs.scrollLeft = act.offsetLeft - tabs.clientWidth / 2 + act.offsetWidth / 2;
   }
 
   /* ---- one piece ---- */
@@ -193,29 +205,29 @@
   if (box) {
     var p = find(new URLSearchParams(location.search).get("id"));
     if (!p) {
-      box.className = "gone marigold";
+      box.className = "gone";
       box.innerHTML = '<h1>That piece has left the shop</h1><p>It may have sold out. There is plenty more to look at.</p><a class="btn" href="catalogue.html">See everything</a>';
       $(".goes").hidden = true;
     } else {
       document.title = p.name + ", " + p.colour + " | " + S.name;
-      box.className = "piece " + p.paper; box.dataset.id = p.id;
-      box.innerHTML = '<div class="stage ' + pose(p) + '">' + pic(p, true, true).replace("<img", '<img style="view-transition-name:piece"') + '</div><div class="info"><h1>' + p.name + "</h1>" +
-        (p.price ? '<p class="price">' + p.price + "</p>" : "") + '<p class="words">' + p.note + '</p><p class="spec">' + p.colour + ". " + p.fabric + ". " + p.fit + ' fit.</p><fieldset class="sizes"><legend>Your size, if you know it</legend><div>' +
+      box.className = "piece";
+      var row = function (k, v) { return "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>"; };
+      /* the full photo leads if there is one, then the cut-out */
+      var cut = '<div class="' + pose(p) + '"><div class="stage">' + pic(p, true, true) + "</div></div>";
+      var shots = !SC[p.id] ? cut : '<div class="stage">' + scene(p, true) + "</div>" + (p.pose === "foot" ? "" : cut);
+      box.innerHTML = '<div class="shots">' + shots.replace("<img", '<img data-lead') + '</div><div class="info"><h1>' + p.name + "</h1>" +
+        (p.price ? '<p class="price">' + p.price + "</p>" : "") + '<p class="words">' + p.note + '</p><dl class="facts">' + row("Colour", p.colour) + row("Fabric", p.fabric) + row("Fit", p.fit) + '</dl><fieldset class="sizes"><legend>Your size, if you know it</legend><div>' +
         p.sizes.map(function (s) { return '<label><input type="radio" name="size" value="' + s + '"><span>' + s + "</span></label>"; }).join("") +
         '</div></fieldset><div class="acts"><button class="btn" id="ask">Ask on WhatsApp</button><button class="btn btn-line" data-save="' + p.id + '">Save for later</button></div>' +
         '<p class="hint">We do not sell online. Ask if your size is in, then come and try it on.</p></div>';
+      $("[data-lead]").style.viewTransitionName = "piece";
       $("#ask").addEventListener("click", function () {
         var s = $("input[name=size]:checked");
         enquire("Hello " + S.name + ", is the " + line(p) + " available" + (s ? " in size " + s.value : "") + "?" + (location.protocol === "file:" ? "" : "\n" + location.href));
       });
       var mates = pick(p.with);
       $(".goes").hidden = !mates.length;
-      var last = p.paper;
-      $(".goes .wall").innerHTML = mates.map(function (m) { 
-        /* no two neighbours share a colour */
-        var c = m.paper === last ? ["marigold", "sky", "pink"].find(function (x) { return x !== last && x !== p.paper; }) : m.paper;
-        last = c;
-        return tile(m, 9, false, c); }).join("");
+      $(".goes .wall").innerHTML = mates.map(function (m) { return tile(m, 9); }).join("");
     }
   }
   paintSaved();
