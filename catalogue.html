@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue | Vastra</title>
+<meta name="description" content="Jeans, shirts, polos, linen pants and formals. Browse the shop’s catalogue, then come and try them on.">
+<meta property="og:title" content="Catalogue | Vastra">
+<meta property="og:description" content="Jeans, shirts, polos, linen pants and formals. Browse the shop’s catalogue, then come and try them on.">
+<!-- Change this address if the site moves to its own domain. -->
+<meta property="og:image" content="https://painarasimha.github.io/vastra-catalogue/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Delete the next line when the real products are in, so Google can list the shop. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16233d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316233d'/%3E%3Cpath d='M8 8l8 16 8-16' fill='none' stroke='%23d9922e' stroke-width='3' stroke-dasharray='5 3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600..800&family=Instrument+Sans:ital,wght@0,400..600;1,400&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the clothes</a>
+<header class="head wrap">
+  <a class="mark" href="index.html" data-name>Vastra</a>
+  <nav class="nav" aria-label="Main">
+    <a class="sew keep" href="catalogue.html" aria-current="page">Catalogue</a>
+    <a class="sew" href="index.html#wear">What to wear</a>
+    <a class="sew keep" href="index.html#visit">Visit</a>
+  </nav>
+  <button class="saved-btn" data-open aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h10v15l-5-4-5 4z"/></svg><span class="sr">Saved pieces</span><span class="count">0</span></button>
+</header>
+<main id="main">
+<div class="cat-top wrap"><h1>Everything on the racks</h1><p></p></div>
+<div class="bar wrap"><div class="tabs" role="group" aria-label="Type of clothing"></div><div class="shades" role="group" aria-label="Colour"></div></div>
+<div class="wrap">
+  <div class="result"><span role="status"></span><button class="clear sew" hidden>Clear colour</button></div>
+  <ul class="grid"></ul>
+  <div class="empty" hidden><h2>Nothing in that colour</h2><p>Try another colour on this rack.</p><button class="btn btn-line">Clear colour</button></div>
+</div>
+</main>
+<footer class="foot dark">
+  <div class="wrap">
+    <div class="foot-row">
+      <p class="big" data-name>Vastra</p>
+      <ul>
+        <li><a class="sew" href="catalogue.html?cat=jeans">Jeans</a></li>
+        <li><a class="sew" href="catalogue.html?cat=shirts">Shirts</a></li>
+        <li><a class="sew" href="catalogue.html?cat=polos">Polos</a></li>
+        <li><a class="sew" href="catalogue.html?cat=linen">Linen pants</a></li>
+        <li><a class="sew" href="catalogue.html?cat=formals">Formals</a></li>
+      </ul>
+    </div>
+    <small data-sample>Preview: the pieces, fabrics, sizes and photos shown here are samples until the shop adds its own.</small>
+  </div>
+</footer>
+<noscript><p class="wrap">Please turn on JavaScript to browse the catalogue.</p></noscript>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vastra | Jeans, shirts, linen and formals</title>
+<meta name="description" content="Jeans, shirts, polos, linen pants and formals. Browse the shop’s catalogue, then come and try them on.">
+<meta property="og:title" content="Vastra | Jeans, shirts, linen and formals">
+<meta property="og:description" content="Jeans, shirts, polos, linen pants and formals. Browse the shop’s catalogue, then come and try them on.">
+<!-- Change this address if the site moves to its own domain. -->
+<meta property="og:image" content="https://painarasimha.github.io/vastra-catalogue/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Delete the next line when the real products are in, so Google can list the shop. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16233d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316233d'/%3E%3Cpath d='M8 8l8 16 8-16' fill='none' stroke='%23d9922e' stroke-width='3' stroke-dasharray='5 3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600..800&family=Instrument+Sans:ital,wght@0,400..600;1,400&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the clothes</a>
+<header class="head wrap">
+  <a class="mark" href="index.html" data-name>Vastra</a>
+  <nav class="nav" aria-label="Main">
+    <a class="sew keep" href="catalogue.html">Catalogue</a>
+    <a class="sew" href="index.html#wear">What to wear</a>
+    <a class="sew keep" href="index.html#visit">Visit</a>
+  </nav>
+  <button class="saved-btn" data-open aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h10v15l-5-4-5 4z"/></svg><span class="sr">Saved pieces</span><span class="count">0</span></button>
+</header>
+<main id="main">
+<section class="quilt">
+  <div class="quilt-text dark">
+    <h1>See what’s hanging in the shop.</h1>
+    <p>Jeans, shirts, polos, linen and formals. Look through the racks here, then come and try them on.</p>
+    <a class="btn btn-light" href="catalogue.html">Browse the catalogue</a>
+  </div>
+  <a class="patch wide" href="catalogue.html?cat=jeans" style="--d:0ms;--pos:50% 50%"><img src="img/x-denim.webp" srcset="img/x-denim-s.webp 900w, img/x-denim.webp 2000w" sizes="(max-width:820px) 100vw, 42vw" alt=""><span class="tab"><span class="sew">Jeans</span></span></a>
+  <a class="patch left" href="catalogue.html?cat=shirts" style="--d:120ms;--pos:50% 20%"><img src="img/s-stripe-s.webp" srcset="img/s-stripe-s.webp 560w, img/s-stripe.webp 1100w" sizes="(max-width:820px) 50vw, 21vw" alt=""><span class="tab"><span class="sew">Shirts</span></span></a>
+  <a class="patch low" href="catalogue.html?cat=polos" style="--d:240ms;--pos:50% 38%"><img src="img/p-black-s.webp" srcset="img/p-black-s.webp 560w, img/p-black.webp 1100w" sizes="(max-width:820px) 50vw, 21vw" alt=""><span class="tab"><span class="sew">Polos</span></span></a>
+  <a class="patch low left" href="catalogue.html?cat=linen" style="--d:240ms;--pos:50% 40%"><img src="img/l-sand-s.webp" srcset="img/l-sand-s.webp 560w, img/l-sand.webp 1100w" sizes="(max-width:820px) 50vw, 21vw" alt=""><span class="tab"><span class="sew">Linen pants</span></span></a>
+  <a class="patch low" href="catalogue.html?cat=formals" style="--d:240ms;--pos:50% 20%"><img src="img/f-green-s.webp" srcset="img/f-green-s.webp 560w, img/f-green.webp 1100w" sizes="(max-width:820px) 50vw, 21vw" alt=""><span class="tab"><span class="sew">Formals</span></span></a>
+</section>
+<section class="section">
+  <div class="wrap split"><h2>Start with these</h2><a class="link" href="catalogue.html"><span class="sew">See all the pieces</span></a></div>
+  <ul class="rail" tabindex="0" aria-label="Pieces to start with"></ul>
+</section>
+<section class="section wear" id="wear">
+  <div class="wrap wear-grid">
+    <div><h2>Where are you going?</h2><ul class="occ"></ul><p class="occ-line" aria-live="polite"></p></div>
+    <ul class="outfit"></ul>
+  </div>
+</section>
+<section class="visit" id="visit">
+  <div class="visit-img"><img src="img/x-rack.webp" srcset="img/x-rack-s.webp 900w, img/x-rack.webp 2000w" sizes="(max-width:820px) 100vw, 50vw" loading="lazy" width="2000" height="1325" alt="Jackets hanging on a copper rail"></div>
+  <div class="visit-text">
+    <h2>Seen something? Come and try it on.</h2>
+    <p>There is no checkout here. Save the pieces you like, ask us if your size is in, and we will take it from there.</p>
+    <dl class="facts">
+      <div><dt>Address</dt><dd data-fact="address"></dd></div>
+      <div><dt>Open</dt><dd data-fact="hours"></dd></div>
+      <div><dt>Phone</dt><dd data-fact="phone"></dd></div>
+    </dl>
+    <button class="btn btn-main" data-ask>Message us on WhatsApp</button>
+  </div>
+</section>
+</main>
+<footer class="foot dark">
+  <div class="wrap">
+    <div class="foot-row">
+      <p class="big" data-name>Vastra</p>
+      <ul>
+        <li><a class="sew" href="catalogue.html?cat=jeans">Jeans</a></li>
+        <li><a class="sew" href="catalogue.html?cat=shirts">Shirts</a></li>
+        <li><a class="sew" href="catalogue.html?cat=polos">Polos</a></li>
+        <li><a class="sew" href="catalogue.html?cat=linen">Linen pants</a></li>
+        <li><a class="sew" href="catalogue.html?cat=formals">Formals</a></li>
+      </ul>
+    </div>
+    <small data-sample>Preview: the pieces, fabrics, sizes and photos shown here are samples until the shop adds its own.</small>
+  </div>
+</footer>
+<noscript><p class="wrap">Please turn on JavaScript to browse the catalogue.</p></noscript>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
