@@ -19,8 +19,9 @@
     paintSaved(true);
   }
   function paintSaved(bump) {
-    var c = $(".count");
-    c.textContent = saved.length;
+    var c = $(".saved");
+    c.hidden = !saved.length;
+    $("span", c).textContent = saved.length + " saved";
     if (bump) { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
     $$("[data-save]").forEach(function (b) {
       var on = isSaved(b.dataset.save);
@@ -31,17 +32,15 @@
   }
 
   /* ---- markup ---- */
-  function pic(p, sizes, eager) {
-    return '<img src="img/' + p.id + '-s.webp" srcset="img/' + p.id + '-s.webp 560w, img/' + p.id + '.webp 1100w" sizes="' + sizes +
-      '" width="560" height="700" alt="' + p.name + " in " + p.colour.toLowerCase() + '"' + (eager ? "" : ' loading="lazy"') + ">";
+  function pose(p) { return p.pose === "top" ? "pose-top" : p.pose; }
+  function pic(p, big, eager) {
+    return '<img src="img/' + p.id + (big ? "" : "-s") + '.webp"' + (big ? "" : ' srcset="img/' + p.id + '-s.webp 1x, img/' + p.id + '.webp 2x"') +
+      ' alt="' + p.name + " in " + p.colour.toLowerCase() + '"' + (eager ? "" : ' loading="lazy"') + ">";
   }
-  function text(p) {
-    return '<span class="card-text"><span class="card-name sew">' + p.name + '</span><span class="card-meta">' + p.colour + ", " +
-      p.fabric.toLowerCase() + "</span>" + (p.price ? '<span class="card-meta">' + p.price + "</span>" : "") + "</span>";
-  }
-  function card(p, i, sizes) {
-    return '<li class="card" data-id="' + p.id + '"><a href="' + href(p) + '"><span class="card-img">' + pic(p, sizes || "(max-width:820px) 50vw, 25vw", i < 4) +
-      "</span>" + text(p) + '</a><button class="save" data-save="' + p.id + '" aria-pressed="' + isSaved(p.id) +
+  function text(p) { return "<b>" + p.name + "</b><i>" + p.colour + (p.price ? ", " + p.price : "") + "</i>"; }
+  function tile(p, i, big, paper) {
+    return '<li class="tile ' + (paper || p.paper) + " " + pose(p) + (big ? " big" : "") + '" data-id="' + p.id + '"><a href="' + href(p) + '"><span class="stage">' + pic(p, big, i < 4) +
+      '</span><span class="say">' + text(p) + '</span></a><button class="keep" data-save="' + p.id + '" aria-pressed="' + isSaved(p.id) +
       '" aria-label="Save ' + p.name + ", " + p.colour + '">' + MARK + "</button></li>";
   }
 
@@ -61,15 +60,15 @@
   }
 
   /* ---- shared chrome ---- */
-  document.body.insertAdjacentHTML("beforeend",
-    '<dialog class="drawer" aria-labelledby="dt"><header><h2 id="dt">Your saved pieces</h2><button data-close>Close</button></header>' +
-    '<p class="none">Nothing here yet. Tap the ribbon on any piece to keep it for later.</p><ul></ul>' +
+  document.body.insertAdjacentHTML("beforeend", '<button class="btn saved" data-open aria-haspopup="dialog" hidden>' + MARK + "<span></span></button>" +
+    '<dialog class="drawer" aria-labelledby="dt"><header><h2 id="dt">Your picks</h2><button data-close>Close</button></header>' +
+    '<p class="none">Nothing here yet. Tap the ribbon on any piece to keep it.</p><ul></ul>' +
     '<footer><button class="btn btn-main" data-send>Send this list to the shop</button></footer></dialog><p class="toast" role="status" hidden></p>');
   var drawer = $(".drawer");
   function drawList() {
     $("ul", drawer).innerHTML = saved.map(function (id) {
       var p = find(id);
-      return '<li><a href="' + href(p) + '" tabindex="-1" aria-hidden="true">' + pic(p, "76px") + '</a><a href="' + href(p) + '">' + text(p) +
+      return '<li><a class="stage ' + p.paper + '" href="' + href(p) + '" tabindex="-1" aria-hidden="true">' + pic(p) + '</a><a href="' + href(p) + '">' + text(p) +
         '</a><button data-drop="' + id + '" aria-label="Remove ' + line(p) + '">Remove</button></li>';
     }).join("");
     $(".none", drawer).hidden = saved.length > 0;
@@ -80,7 +79,7 @@
     if (!v) { el.className = "todo"; el.textContent = "To be added"; return; }
     el.textContent = v;
     var link = el.dataset.fact === "phone" ? "tel:" + v.replace(/[^\d+]/g, "") : el.dataset.fact === "address" ? S.mapLink : "";
-    if (link) { var a = document.createElement("a"); a.href = link; a.className = "sew"; a.textContent = v; el.replaceChildren(a); }
+    if (link) { var a = document.createElement("a"); a.href = link; a.className = "line"; a.textContent = v; el.replaceChildren(a); }
   });
   $$("[data-name]").forEach(function (el) { el.textContent = S.name; });
   $$("[data-sample]").forEach(function (el) { el.hidden = !S.sampleNotice; });
@@ -99,38 +98,50 @@
       return;
     }
     /* carry the photo across to the product page */
-    var a = e.target.closest(".card a, .outfit a");
+    var a = e.target.closest(".tile a, .outfit a");
     if (a && !calm && !e.metaKey && !e.ctrlKey) {
-      $$(".card-img, .piece-img").forEach(function (x) { x.style.viewTransitionName = ""; });
-      var im = $(".card-img", a); if (im) im.style.viewTransitionName = "piece";
+      $$(".tile img, .outfit img, .piece .stage img").forEach(function (x) { x.style.viewTransitionName = ""; });
+      $("img", a).style.viewTransitionName = "piece";
     }
   });
-  addEventListener("pageshow", function (e) { if (e.persisted) $$(".card-img").forEach(function (x) { x.style.viewTransitionName = ""; }); });
+  addEventListener("pageshow", function (e) { if (e.persisted) $$(".tile img, .outfit img").forEach(function (x) { x.style.viewTransitionName = ""; }); });
 
   /* ---- home ---- */
-  if ($(".rail")) {
-    $(".rail").innerHTML = pick(window.RAIL).map(function (p) { return card(p, 9, "(max-width:820px) 62vw, 22vw"); }).join("");
-    var occ = $(".occ"), out = $(".outfit"), looks = window.OCCASIONS.filter(function (o) { return pick(o.pieces).length; });
-    $(".wear").hidden = !looks.length;
-    occ.innerHTML = looks.map(function (o, i) { return '<li><button class="sew" data-i="' + i + '" aria-pressed="' + !i + '">' + o.name + "</button></li>"; }).join("");
+  if ($(".rolls")) {
+    /* any shop name fills the width of the paper */
+    var fit = function () {
+      var h = $(".rolls h1"); h.style.fontSize = "";
+      if (S.name === "Vastra") return;
+      var g = document.createRange(); g.selectNodeContents(h);
+      var size = parseFloat(getComputedStyle(h).fontSize), w = g.getBoundingClientRect().width;
+      h.style.fontSize = Math.min(size * innerWidth * .97 / w, innerWidth * .34, innerHeight * .58) + "px";
+    };
+    fit(); document.fonts.ready.then(fit); addEventListener("resize", fit);
+    $("#all").textContent = "See all " + window.PIECES.length + " pieces";
+    $("#wall").innerHTML = pick(window.WALL).map(function (p, i) { return tile(p, 9, i === 0 || i === 5); }).join("");
+    var occ = $(".occ"), out = $(".outfit"), band = $(".wear"), looks = window.OCCASIONS.filter(function (o) { return pick(o.pieces).length; });
+    band.hidden = !looks.length;
+    occ.innerHTML = looks.map(function (o, i) { return '<li><button data-i="' + i + '">' + o.name + "</button></li>"; }).join("");
     var wear = function (i) {
       var o = looks[i];
       $$("button", occ).forEach(function (b, n) { b.setAttribute("aria-pressed", n === i); });
+      band.className = "wear " + o.paper;
       $(".occ-line").textContent = o.line;
-      out.innerHTML = pick(o.pieces).map(function (p) { return '<li><a href="' + href(p) + '"><span class="card-img">' + pic(p, "(max-width:1100px) 33vw, 22vw") + "</span>" + text(p) + "</a></li>"; }).join("");
+      out.innerHTML = pick(o.pieces).map(function (p) { return '<li class="' + pose(p) + '"><a href="' + href(p) + '" aria-label="' + p.name + ", " + p.colour + '">' + pic(p, true) + "</a></li>"; }).join("");
     };
     occ.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) wear(+b.dataset.i); });
     if (looks.length) wear(0);
   }
 
   /* ---- catalogue ---- */
-  var grid = $(".grid");
+  var grid = $("#racks");
   if (grid) {
     var q = new URLSearchParams(location.search);
     var st = { cat: C[q.get("cat")] ? q.get("cat") : "", shade: SH[q.get("colour")] ? q.get("colour") : "" };
+    var STAR = { "": "j-indigo", jeans: "j-mid", shirts: "s-navy", polos: "p-black", linen: "l-sand", formals: "f-navy" };
     var inCat = function (c) { return P.filter(function (p) { return !c || p.cat === c; }); };
     $(".tabs").innerHTML = [""].concat(Object.keys(C)).map(function (c) {
-      return '<button class="sew" data-cat="' + c + '">' + (c ? C[c].name : "Everything") + "<span>" + inCat(c).length + "</span></button>";
+      return '<button class="' + (c ? C[c].paper : "") + '" data-cat="' + c + '">' + (c ? C[c].name : "Everything") + "<span>" + inCat(c).length + "</span></button>";
     }).join("");
     $(".shades").innerHTML = "<span>Colour</span>" + Object.keys(SH).map(function (s) {
       return '<button class="shade" data-shade="' + s + '" title="' + s + '" aria-label="' + s + '" style="--c:' + SH[s] + '"><i></i></button>';
@@ -143,12 +154,16 @@
         b.setAttribute("aria-pressed", on);
         b.disabled = !on && !pool.some(function (p) { return p.shade === b.dataset.shade; });
       });
-      $("h1").textContent = st.cat ? C[st.cat].name : "Everything on the racks";
-      $(".cat-top p").textContent = st.cat ? C[st.cat].line : "Pick a rack or a colour. Save what you like and ask us about it.";
+      var top = $(".crown"), star = pool[0] && pool.find(function (p) { return p.id === STAR[st.cat]; }) || pool[0], word = st.cat ? C[st.cat].name.replace(" pants", "") : "All of it";
+      top.className = "crown " + (st.cat ? C[st.cat].paper : "tomato") + (word.length > 6 ? " long" : "");
+      $("h1").textContent = word;
+      $("img", top).src = "img/" + star.id + ".webp";
+      $("img", top).className = star.pose === "foot" ? "foot-pose" : "";
+      grid.className = "wall " + (st.cat ? C[st.cat].paper : "") + (list.length % 4 && (list.length % 3 === 0 || list.length === 5) ? " three" : "");
+      $(".sift p").textContent = st.cat ? C[st.cat].line : "Every piece in the shop. Save what you like and ask us about it.";
       document.title = (st.cat ? C[st.cat].name : "Catalogue") + " | " + S.name;
-      grid.innerHTML = list.map(function (p, i) { return card(p, i); }).join("");
-      $(".result span").textContent = list.length + (list.length === 1 ? " piece" : " pieces") + (st.shade ? " in " + st.shade.toLowerCase() : "");
-      $(".clear").hidden = !st.shade;
+      grid.innerHTML = list.map(function (p, i) { return tile(p, i, false, st.cat && C[st.cat].paper); }).join("");
+      $(".result").textContent = list.length + (list.length === 1 ? " piece" : " pieces") + (st.shade ? " in " + st.shade.toLowerCase() : "");
       $(".empty").hidden = list.length > 0;
       grid.hidden = !list.length;
     };
@@ -157,17 +172,17 @@
       if (st.cat) u.set("cat", st.cat);
       if (st.shade) u.set("colour", st.shade);
       try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "")); } catch (e) {}
-      var top = $(".bar").offsetTop - $(".head").offsetHeight, start = $(".cat-top").offsetTop + $(".cat-top").offsetHeight - $(".head").offsetHeight;
+      var top = scrollY, start = $(".crown").offsetHeight;
       var jump = function () { draw(); if (top > start) scrollTo({ top: start, behavior: "instant" }); };
       if (document.startViewTransition && !calm) document.startViewTransition(jump); else jump();
     };
-    $(".bar").addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
+    $(".cat").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cat], [data-shade]"); if (!b) return;
       if ("cat" in b.dataset) { st.cat = b.dataset.cat; if (st.shade && !inCat(st.cat).some(function (p) { return p.shade === st.shade; })) st.shade = ""; b.scrollIntoView({ block: "nearest", inline: "center" }); }
       else st.shade = st.shade === b.dataset.shade ? "" : b.dataset.shade;
       go();
     });
-    $$(".clear, .empty .btn").forEach(function (b) { b.addEventListener("click", function () { st.shade = ""; go(); }); });
+    $(".empty .btn").addEventListener("click", function () { st.shade = ""; go(); });
     draw();
     var act = $('.tabs [aria-pressed=true]'), tabs = $(".tabs");
     tabs.scrollLeft = act.offsetLeft - tabs.clientWidth / 2 + act.offsetWidth / 2;
@@ -178,24 +193,29 @@
   if (box) {
     var p = find(new URLSearchParams(location.search).get("id"));
     if (!p) {
-      box.innerHTML = '<div class="empty"><h1>That piece has left the shop</h1><p class="piece-note">It may have sold out. There is plenty more to look at.</p><a class="btn btn-main" href="catalogue.html">See the catalogue</a></div>';
+      box.className = "gone marigold";
+      box.innerHTML = '<h1>That piece has left the shop</h1><p>It may have sold out. There is plenty more to look at.</p><a class="btn" href="catalogue.html">See everything</a>';
       $(".goes").hidden = true;
     } else {
       document.title = p.name + ", " + p.colour + " | " + S.name;
-      var facts = [["Colour", p.colour], ["Fabric", p.fabric], ["Fit", p.fit]].map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>"; }).join("");
-      box.innerHTML = '<a class="back" href="catalogue.html?cat=' + p.cat + '"><span class="sew">All ' + C[p.cat].name.toLowerCase() + '</span></a><div class="piece"><figure class="piece-img" style="view-transition-name:piece">' +
-        pic(p, "(max-width:820px) 100vw, 50vw", true) + "</figure><div><h1>" + p.name + "</h1>" + (p.price ? '<p class="piece-price">' + p.price + "</p>" : "") +
-        '<p class="piece-note">' + p.note + '</p><dl class="facts">' + facts + '</dl><fieldset class="sizes"><legend>Your size, if you know it</legend><div>' +
+      box.className = "piece " + p.paper; box.dataset.id = p.id;
+      box.innerHTML = '<div class="stage ' + pose(p) + '">' + pic(p, true, true).replace("<img", '<img style="view-transition-name:piece"') + '</div><div class="info"><h1>' + p.name + "</h1>" +
+        (p.price ? '<p class="price">' + p.price + "</p>" : "") + '<p class="words">' + p.note + '</p><p class="spec">' + p.colour + ". " + p.fabric + ". " + p.fit + ' fit.</p><fieldset class="sizes"><legend>Your size, if you know it</legend><div>' +
         p.sizes.map(function (s) { return '<label><input type="radio" name="size" value="' + s + '"><span>' + s + "</span></label>"; }).join("") +
-        '</div></fieldset><div class="acts"><button class="btn btn-main" id="ask">Ask about this on WhatsApp</button><button class="btn btn-line" data-save="' + p.id + '">Save for later</button></div>' +
-        '<p class="hint">We do not sell online. Ask us if your size is in, then come and try it on.</p></div></div>';
+        '</div></fieldset><div class="acts"><button class="btn" id="ask">Ask on WhatsApp</button><button class="btn btn-line" data-save="' + p.id + '">Save for later</button></div>' +
+        '<p class="hint">We do not sell online. Ask if your size is in, then come and try it on.</p></div>';
       $("#ask").addEventListener("click", function () {
         var s = $("input[name=size]:checked");
         enquire("Hello " + S.name + ", is the " + line(p) + " available" + (s ? " in size " + s.value : "") + "?" + (location.protocol === "file:" ? "" : "\n" + location.href));
       });
       var mates = pick(p.with);
       $(".goes").hidden = !mates.length;
-      $(".trio").innerHTML = mates.map(function (m) { return card(m, 9, "(max-width:820px) 58vw, 30vw"); }).join("");
+      var last = p.paper;
+      $(".goes .wall").innerHTML = mates.map(function (m) { 
+        /* no two neighbours share a colour */
+        var c = m.paper === last ? ["marigold", "sky", "pink"].find(function (x) { return x !== last && x !== p.paper; }) : m.paper;
+        last = c;
+        return tile(m, 9, false, c); }).join("");
     }
   }
   paintSaved();

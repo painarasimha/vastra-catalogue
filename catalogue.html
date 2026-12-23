@@ -12,49 +12,27 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- Delete the next line when the real products are in, so Google can list the shop. -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#16233d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316233d'/%3E%3Cpath d='M8 8l8 16 8-16' fill='none' stroke='%23d9922e' stroke-width='3' stroke-dasharray='5 3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600..800&family=Instrument+Sans:ital,wght@0,400..600;1,400&display=swap">
+<meta name="theme-color" content="#f4b52e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'%3E%3Cpath fill='%23f4b52e' d='M0 0h1v5H0z'/%3E%3Cpath fill='%23ea5138' d='M1 0h1v5H1z'/%3E%3Cpath fill='%23b5d0ec' d='M2 0h1v5H2z'/%3E%3Cpath fill='%231d6a49' d='M3 0h1v5H3z'/%3E%3Cpath fill='%23f2a7b6' d='M4 0h1v5H4z'/%3E%3C/svg%3E">
+<link rel="preload" href="font/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the clothes</a>
-<header class="head wrap">
-  <a class="mark" href="index.html" data-name>Vastra</a>
-  <nav class="nav" aria-label="Main">
-    <a class="sew keep" href="catalogue.html" aria-current="page">Catalogue</a>
-    <a class="sew" href="index.html#wear">What to wear</a>
-    <a class="sew keep" href="index.html#visit">Visit</a>
-  </nav>
-  <button class="saved-btn" data-open aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h10v15l-5-4-5 4z"/></svg><span class="sr">Saved pieces</span><span class="count">0</span></button>
-</header>
-<main id="main">
-<div class="cat-top wrap"><h1>Everything on the racks</h1><p></p></div>
-<div class="bar wrap"><div class="tabs" role="group" aria-label="Type of clothing"></div><div class="shades" role="group" aria-label="Colour"></div></div>
-<div class="wrap">
-  <div class="result"><span role="status"></span><button class="clear sew" hidden>Clear colour</button></div>
-  <ul class="grid"></ul>
-  <div class="empty" hidden><h2>Nothing in that colour</h2><p>Try another colour on this rack.</p><button class="btn btn-line">Clear colour</button></div>
-</div>
+<header class="top"><a class="mark" href="index.html" data-name>Vastra</a><nav aria-label="Main"><a class="line" href="catalogue.html" aria-current="page">See it all</a><a class="line wide" href="index.html#wear">What to wear</a><a class="line" href="index.html#visit">Visit</a></nav></header>
+<main id="main" class="cat">
+<div class="crown tomato"><h1>All of it</h1><img src="img/j-indigo.webp" alt=""></div>
+<div class="tabs" role="group" aria-label="Racks"></div>
+<div class="sift"><p></p><div class="shades" role="group" aria-label="Colour"></div></div>
+<span class="result sr" role="status"></span>
+<ul class="wall" id="racks"></ul>
+<div class="empty" hidden><h2>Nothing in that colour</h2><button class="btn">Show every colour</button></div>
 </main>
-<footer class="foot dark">
-  <div class="wrap">
-    <div class="foot-row">
-      <p class="big" data-name>Vastra</p>
-      <ul>
-        <li><a class="sew" href="catalogue.html?cat=jeans">Jeans</a></li>
-        <li><a class="sew" href="catalogue.html?cat=shirts">Shirts</a></li>
-        <li><a class="sew" href="catalogue.html?cat=polos">Polos</a></li>
-        <li><a class="sew" href="catalogue.html?cat=linen">Linen pants</a></li>
-        <li><a class="sew" href="catalogue.html?cat=formals">Formals</a></li>
-      </ul>
-    </div>
-    <small data-sample>Preview: the pieces, fabrics, sizes and photos shown here are samples until the shop adds its own.</small>
-  </div>
+<footer>
+<nav class="strip" aria-label="Racks"><a class="marigold" href="catalogue.html?cat=jeans">Jeans</a><a class="tomato" href="catalogue.html?cat=shirts">Shirts</a><a class="sky" href="catalogue.html?cat=polos">Polos</a><a class="leaf" href="catalogue.html?cat=linen">Linen</a><a class="pink" href="catalogue.html?cat=formals">Formals</a></nav>
+<p class="note" data-sample>Preview: the shop name, pieces, fabrics, sizes and photos are samples until the shop adds its own.</p>
 </footer>
-<noscript><p class="wrap">Please turn on JavaScript to browse the catalogue.</p></noscript>
+<noscript><p class="note">Please turn on JavaScript to browse the catalogue.</p></noscript>
 <script src="js/store.js"></script>
 <script src="js/app.js"></script>
 </body>
