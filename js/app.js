@@ -34,7 +34,7 @@
   /* ---- markup ---- */
   function pose(p) { return p.pose === "top" ? "pose-top" : p.pose; }
   function pic(p, big, eager) {
-    return '<img src="img/' + p.id + (big ? "" : "-s") + '.webp"' + (big ? "" : ' srcset="img/' + p.id + '-s.webp 1x, img/' + p.id + '.webp 2x"') +
+    return '<img src="img/' + p.id + (big ? "" : "-s") + '.webp?v=2"' + (big ? "" : ' srcset="img/' + p.id + '-s.webp?v=2 1x, img/' + p.id + '.webp?v=2 2x"') +
       ' alt="' + p.name + " in " + p.colour.toLowerCase() + '"' + (eager ? "" : ' loading="lazy"') + ">";
   }
   function text(p) { return "<b>" + p.name + "</b><i>" + p.colour + (p.price ? ", " + p.price : "") + "</i>"; }
@@ -157,7 +157,7 @@
       var top = $(".crown"), star = pool[0] && pool.find(function (p) { return p.id === STAR[st.cat]; }) || pool[0], word = st.cat ? C[st.cat].name.replace(" pants", "") : "All of it";
       top.className = "crown " + (st.cat ? C[st.cat].paper : "tomato") + (word.length > 6 ? " long" : "");
       $("h1").textContent = word;
-      $("img", top).src = "img/" + star.id + ".webp";
+      $("img", top).src = "img/" + star.id + ".webp?v=2";
       $("img", top).className = star.pose === "foot" ? "foot-pose" : "";
       grid.className = "wall " + (st.cat ? C[st.cat].paper : "") + (list.length % 4 && (list.length % 3 === 0 || list.length === 5) ? " three" : "");
       $(".sift p").textContent = st.cat ? C[st.cat].line : "Every piece in the shop. Save what you like and ask us about it.";

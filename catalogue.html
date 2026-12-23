@@ -15,13 +15,14 @@
 <meta name="theme-color" content="#f4b52e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'%3E%3Cpath fill='%23f4b52e' d='M0 0h1v5H0z'/%3E%3Cpath fill='%23ea5138' d='M1 0h1v5H1z'/%3E%3Cpath fill='%23b5d0ec' d='M2 0h1v5H2z'/%3E%3Cpath fill='%231d6a49' d='M3 0h1v5H3z'/%3E%3Cpath fill='%23f2a7b6' d='M4 0h1v5H4z'/%3E%3C/svg%3E">
 <link rel="preload" href="font/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<!-- after changing site.css, app.js or a photo, raise every v= number (here and in app.js) so returning visitors get the new files -->
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the clothes</a>
 <header class="top"><a class="mark" href="index.html" data-name>Vastra</a><nav aria-label="Main"><a class="line" href="catalogue.html" aria-current="page">See it all</a><a class="line wide" href="index.html#wear">What to wear</a><a class="line" href="index.html#visit">Visit</a></nav></header>
 <main id="main" class="cat">
-<div class="crown tomato"><h1>All of it</h1><img src="img/j-indigo.webp" alt=""></div>
+<div class="crown tomato"><h1>All of it</h1><img src="img/j-indigo.webp?v=2" alt=""></div>
 <div class="tabs" role="group" aria-label="Racks"></div>
 <div class="sift"><p></p><div class="shades" role="group" aria-label="Colour"></div></div>
 <span class="result sr" role="status"></span>
@@ -33,7 +34,7 @@
 <p class="note" data-sample>Preview: the shop name, pieces, fabrics, sizes and photos are samples until the shop adds its own.</p>
 </footer>
 <noscript><p class="note">Please turn on JavaScript to browse the catalogue.</p></noscript>
-<script src="js/store.js"></script>
-<script src="js/app.js"></script>
+<script src="js/store.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

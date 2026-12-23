@@ -15,7 +15,8 @@
 <meta name="theme-color" content="#f4b52e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'%3E%3Cpath fill='%23f4b52e' d='M0 0h1v5H0z'/%3E%3Cpath fill='%23ea5138' d='M1 0h1v5H1z'/%3E%3Cpath fill='%23b5d0ec' d='M2 0h1v5H2z'/%3E%3Cpath fill='%231d6a49' d='M3 0h1v5H3z'/%3E%3Cpath fill='%23f2a7b6' d='M4 0h1v5H4z'/%3E%3C/svg%3E">
 <link rel="preload" href="font/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<!-- after changing site.css, app.js or a photo, raise every v= number (here and in app.js) so returning visitors get the new files -->
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to the clothes</a>
@@ -24,11 +25,11 @@
 <section class="rolls">
 <h1 data-name>Vastra</h1>
 <ul>
-  <li class="marigold"><a href="catalogue.html?cat=jeans"><span class="paper"></span><img src="img/j-mid.webp" alt="" style="--h:72%;--b:1%;--r:-4deg;--x:6%;--mh:66%;--mb:3%;--mr:24deg;--mx:24%"><span class="lip">Jeans<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
-  <li class="tomato"><a href="catalogue.html?cat=shirts"><span class="paper"></span><img src="img/s-navy.webp" alt="" style="--h:52%;--b:14%;--r:3deg;--mh:122%;--mb:5%;--mr:5deg;--mx:3%"><span class="lip">Shirts<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
-  <li class="sky"><a href="catalogue.html?cat=polos"><span class="paper"></span><img src="img/p-black.webp" alt="" style="--h:72%;--b:0;--mh:140%;--mb:0;--mx:25%"><span class="lip">Polos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
-  <li class="leaf"><a href="catalogue.html?cat=linen"><span class="paper"></span><img src="img/l-sand.webp" alt="" style="--h:57%;--b:10%;--r:7deg;--mh:118%;--mb:6%;--mr:9deg;--mx:5%"><span class="lip">Linen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
-  <li class="pink"><a href="catalogue.html?cat=formals"><span class="paper"></span><img src="img/f-navy.webp" alt="" style="--h:71%;--b:0;--mh:142%;--mb:0;--mx:20%"><span class="lip">Formals<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
+  <li class="marigold"><a href="catalogue.html?cat=jeans"><span class="paper"></span><img src="img/j-mid.webp?v=2" alt="" style="--h:72%;--b:1%;--r:-4deg;--x:6%;--mh:66%;--mb:3%;--mr:24deg;--mx:24%"><span class="lip">Jeans<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
+  <li class="tomato"><a href="catalogue.html?cat=shirts"><span class="paper"></span><img src="img/s-navy.webp?v=2" alt="" style="--h:52%;--b:14%;--r:3deg;--mh:122%;--mb:5%;--mr:5deg;--mx:3%"><span class="lip">Shirts<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
+  <li class="sky"><a href="catalogue.html?cat=polos"><span class="paper"></span><img src="img/p-black.webp?v=2" alt="" style="--h:72%;--b:0;--mh:140%;--mb:0;--mx:25%"><span class="lip">Polos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
+  <li class="leaf"><a href="catalogue.html?cat=linen"><span class="paper"></span><img src="img/l-sand.webp?v=2" alt="" style="--h:57%;--b:10%;--r:7deg;--mh:118%;--mb:6%;--mr:9deg;--mx:5%"><span class="lip">Linen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
+  <li class="pink"><a href="catalogue.html?cat=formals"><span class="paper"></span><img src="img/f-navy.webp?v=2" alt="" style="--h:71%;--b:0;--mh:142%;--mb:0;--mx:20%"><span class="lip">Formals<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span></a></li>
 </ul>
 </section>
 <ul class="wall" id="wall" aria-label="A few pieces from the racks"></ul>
@@ -45,7 +46,7 @@
 <p class="note" data-sample>Preview: the shop name, pieces, fabrics, sizes and photos are samples until the shop adds its own.</p>
 </footer>
 <noscript><p class="note">Please turn on JavaScript to browse the catalogue.</p></noscript>
-<script src="js/store.js"></script>
-<script src="js/app.js"></script>
+<script src="js/store.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>
