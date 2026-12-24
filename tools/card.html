@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Drawn by tools/make-pages.mjs to make the preview pictures. Not part of the site. -->
+<meta charset="utf-8"><link rel="stylesheet" href="../site.css">
+<style>
+body { width: 1200px; height: 630px; overflow: hidden; } * { animation: none !important; }
+.card { display: grid; grid-template-columns: 540px 660px; height: 630px; } .card > div:first-child { padding: 56px 40px 56px 60px; display: flex; flex-direction: column; justify-content: space-between; }
+.card h1 { font-size: 76px; } .card p { font: 500 32px var(--text); border-top: 2px solid; padding-top: 18px; } .card .stage { aspect-ratio: auto; height: 630px; } .card .stage img.scene { max-width: none; }
+.share h1 { white-space: nowrap; font: 500 100px/.8 var(--display); letter-spacing: -.055em; text-align: center; margin: 34px 0 0 -.055em; font-variation-settings: normal; } .share h1 span { display: inline-block; } .share img { display: block; width: 560px; height: 620px; object-fit: cover; object-position: 50% 40%; margin: 0 auto; }
+</style>
+<body><script src="../js/store.js"></script>
+<script>
+var id = decodeURIComponent(location.hash.slice(1)), p = PIECES.find(function (x) { return x.id === id; }), b = document.body, esc = function (t) { var e = document.createElement("i"); e.textContent = t; return e.innerHTML; };
+if (p) {
+  var whole = p.photo || (SCENES[id] && p.pose !== "top");
+  b.innerHTML = '<div class="card"><div><h1>' + esc(p.name) + "</h1><p>" + esc(p.colour) + '</p></div><div class="' + (p.pose === "top" ? "pose-top" : p.pose || "") + '"><div class="stage"><img ' + (whole ? 'class="scene" ' : "") + 'src="../img/' + (p.photo || (whole ? "ph-" : "") + id + ".webp") + '" style="--at:' + (id === "f-suit" ? "50% 9%" : p.at || SCENES[id] || "50% 50%") + '"></div></div></div>';
+} else {
+  var star = PIECES.find(function (x) { return x.id === "s-stripe"; }) || PIECES[0], src = star.photo || (SCENES[star.id] ? "ph-" : "") + star.id + ".webp";
+  b.innerHTML = '<div class="share"><h1><span>' + esc(STORE.name) + '</span></h1><img src="../img/' + src + '"></div>';
+  document.fonts.load("500 100px Bodoni").then(function () {
+    var h = b.querySelector("h1"), size = Math.min(350, 100 * 1120 / (h.firstChild.getBoundingClientRect().width + 5.5));
+    h.style.fontSize = size + "px"; b.querySelector("img").style.marginTop = size * -.077 + "px";
+  });
+}
+</script>

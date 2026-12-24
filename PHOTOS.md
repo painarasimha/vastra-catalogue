@@ -31,7 +31,8 @@ Replace each one with the shop's own photo of the same name: a see-through cut-o
 | `f-suit.webp` | otabek xatipov | https://unsplash.com/photos/man-in-a-black-double-breasted-suit-and-tie-gtqZEFBJeq8 |
 | `ph-linen-window.webp` | Anastase Maragos | https://unsplash.com/photos/man-in-white-looks-at-ocean-view-cat-on-windowsill-2gGjVOXq1P4 |
 | `ph-rack.webp` | Yasamine June | https://unsplash.com/photos/a-rack-of-clothes-hanging-on-a-wall-iV08-pfH2NQ |
+| `ph-denim.webp` | Michaela St | https://unsplash.com/photos/a-close-up-of-a-pile-of-blue-fabric-G8-rpKSdXH0 |
 
-The product photos have been cut out of their original backgrounds. Files starting `ph-` are the full photos, 1500 pixels wide; `ph-<id>` comes from the same source as `<id>`.
+The product photos have been cut out of their original backgrounds. Files starting `ph-` are the full photos, 1500 pixels wide; `ph-<id>` comes from the same source as `<id>`, and `-m` is a lighter copy, 800 wide.
 
 Maker labels on six garments were blanked out in these copies (j-indigo, j-mid, j-black, j-dark, f-white, s-oxford). In ph-l-tan the logos on the shirt and sunglasses were removed.

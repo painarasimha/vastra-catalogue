@@ -8,7 +8,7 @@
 <meta property="og:title" content="Catalogue | Vastra">
 <meta property="og:description" content="Jeans, shirts, polos, linen pants and formals. Browse the shop’s catalogue, then come and try them on.">
 <!-- Change this address if the site moves to its own domain. -->
-<meta property="og:image" content="https://painarasimha.github.io/vastra-catalogue/img/share.jpg?v=3">
+<meta property="og:image" content="https://painarasimha.github.io/vastra-catalogue/img/share.jpg?v=1dhqhns">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Delete the next line when the real products are in, so Google can list the shop. -->
 <meta name="robots" content="noindex">
@@ -16,20 +16,22 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141517'/%3E%3Cpath fill='%23fff' d='M5 7h10v.8h-2.300L18 21l4.600-13.200H20V7h7v.8h-2.900L17 27h-1.400L8 7.800H5z'/%3E%3C/svg%3E">
 <link rel="preload" href="font/bodoni-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- after changing site.css, app.js, store.js or a photo, raise every v= number (here and in app.js) so returning visitors get the new files -->
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="preload" href="font/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the clothes</a>
-<header class="top"><nav aria-label="Racks"><a href="catalogue.html" data-cat="">All</a><a href="catalogue.html?cat=jeans" data-cat="jeans">Jeans</a><a href="catalogue.html?cat=shirts" data-cat="shirts">Shirts</a><a href="catalogue.html?cat=polos" data-cat="polos">Polos</a><a href="catalogue.html?cat=linen" data-cat="linen">Linen</a><a href="catalogue.html?cat=formals" data-cat="formals">Formals</a></nav><a class="mark" href="index.html" data-name>Vastra</a><a class="go" href="index.html#visit">Visit us</a></header>
+<header class="top"><nav aria-label="Racks"><a href="catalogue.html" data-cat="">All</a><a href="catalogue.html?cat=jeans" data-cat="jeans">Jeans</a><a href="catalogue.html?cat=shirts" data-cat="shirts">Shirts</a><a href="catalogue.html?cat=polos" data-cat="polos">Polos</a><a href="catalogue.html?cat=linen" data-cat="linen">Linen</a><a href="catalogue.html?cat=formals" data-cat="formals">Formals</a></nav><a class="mark" href="index.html" data-name>Vastra</a><div class="tools"><a class="go" href="index.html#visit">Visit us</a><button class="saved" data-open aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h10v15l-5-4-5 4z"/></svg>Saved<span></span></button></div></header>
 <main id="main">
-<div class="crown"><h1>All of it</h1><div><p class="words"></p><div class="shades" role="group" aria-label="Filter by colour"></div></div></div>
-<span class="result sr" role="status"></span>
+<div class="crown"><h1>All of it</h1><p class="words"></p></div>
+<div class="sift"><p><span class="result" role="status"></span><button class="line clear" hidden>Clear</button><button class="btn keep-all" hidden>Save all of these</button></p><div class="shades" role="group" aria-label="Filter by colour"></div></div>
 <ul class="wall" id="racks"></ul>
 <div class="empty" hidden><h2>Nothing in that colour</h2><button class="btn">Show every colour</button></div>
 </main>
 <footer class="foot-of-page"><a class="line" href="index.html#visit">Visit us</a><p data-sample>Preview: the shop name, pieces, fabrics, sizes and photos are samples until the shop adds its own.</p></footer>
 <noscript><p>Please turn on JavaScript to browse the catalogue.</p></noscript>
-<script src="js/store.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/shared.js?v=6"></script>
+<script src="js/store.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>

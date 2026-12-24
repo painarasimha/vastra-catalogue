@@ -8,7 +8,7 @@
 <meta property="og:title" content="Vastra | Jeans, shirts, linen and formals">
 <meta property="og:description" content="Jeans, shirts, polos, linen pants and formals. Browse the shop’s catalogue, then come and try them on.">
 <!-- Change this address if the site moves to its own domain. -->
-<meta property="og:image" content="https://painarasimha.github.io/vastra-catalogue/img/share.jpg?v=3">
+<meta property="og:image" content="https://painarasimha.github.io/vastra-catalogue/img/share.jpg?v=1dhqhns">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Delete the next line when the real products are in, so Google can list the shop. -->
 <meta name="robots" content="noindex">
@@ -16,33 +16,41 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141517'/%3E%3Cpath fill='%23fff' d='M5 7h10v.8h-2.300L18 21l4.600-13.200H20V7h7v.8h-2.900L17 27h-1.400L8 7.800H5z'/%3E%3C/svg%3E">
 <link rel="preload" href="font/bodoni-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- after changing site.css, app.js, store.js or a photo, raise every v= number (here and in app.js) so returning visitors get the new files -->
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="preload" href="font/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the clothes</a>
-<header class="top"><nav aria-label="Racks"><a href="catalogue.html" data-cat="">All</a><a href="catalogue.html?cat=jeans" data-cat="jeans">Jeans</a><a href="catalogue.html?cat=shirts" data-cat="shirts">Shirts</a><a href="catalogue.html?cat=polos" data-cat="polos">Polos</a><a href="catalogue.html?cat=linen" data-cat="linen">Linen</a><a href="catalogue.html?cat=formals" data-cat="formals">Formals</a></nav><a class="go" href="index.html#visit">Visit us</a></header>
+<header class="top"><nav aria-label="Racks"><a href="catalogue.html" data-cat="">All</a><a href="catalogue.html?cat=jeans" data-cat="jeans">Jeans</a><a href="catalogue.html?cat=shirts" data-cat="shirts">Shirts</a><a href="catalogue.html?cat=polos" data-cat="polos">Polos</a><a href="catalogue.html?cat=linen" data-cat="linen">Linen</a><a href="catalogue.html?cat=formals" data-cat="formals">Formals</a></nav><a class="mark late" href="index.html" data-name aria-hidden="true" tabindex="-1">Vastra</a><div class="tools"><a class="go" href="index.html#visit">Visit us</a><button class="saved" data-open aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h10v15l-5-4-5 4z"/></svg>Saved<span></span></button></div></header>
 <main id="main">
 <h1 class="name" data-name>Vastra</h1>
-<section class="cov">
-<p>The shirt that goes everywhere.</p>
-<figure><a href="piece.html?id=s-stripe"><img class="cover" src="img/ph-s-stripe.webp?v=3" alt="A man buttoning a brick and cream striped shirt" fetchpriority="high"></a></figure>
-<div>Brick and cream stripes, cut easy. One of <span data-count=""></span> pieces on the racks now.<br><a class="line" href="catalogue.html">Open the catalogue</a></div>
+<!-- Photos marked data-piece belong to a piece in js/store.js. If that piece is removed, the site shows another one. -->
+<section class="cov" data-cover="s-stripe">
+<p class="line-1">The shirt that goes everywhere.</p>
+<figure><a href="piece.html?id=s-stripe"><img class="cover" src="img/ph-s-stripe.webp?v=6" srcset="img/ph-s-stripe-m.webp?v=6 800w, img/ph-s-stripe.webp?v=6 1500w" sizes="(max-width: 760px) 92vw, 48vw" alt="A man buttoning a brick and cream striped shirt" fetchpriority="high"></a></figure>
+<div><p class="line-2">Brick and cream stripes, cut easy.</p><a class="btn" href="catalogue.html">See all <span data-count=""></span> pieces</a></div>
 </section>
-<section class="spread">
-<a class="tall" href="catalogue.html?cat=linen"><img class="cover" src="img/ph-linen-window.webp?v=3" alt="A man in white linen looking out of a window at the sea" loading="lazy"></a>
-<div class="side"><h2>Linen, for when it is <em>too hot</em> for anything else</h2><a class="small" href="piece.html?id=s-blue"><img class="cover" src="img/ph-s-blue.webp?v=3" alt="Pale blue band collar linen shirt on a hanger" loading="lazy"></a><p>Band collars, drawstrings and room to move.<a class="line" href="catalogue.html?cat=linen">See the linen</a></p></div>
+<ul class="racks" aria-label="The five racks"><li data-door="jeans"><a href="catalogue.html?cat=jeans"><img data-piece="j-indigo" src="img/j-indigo-s.webp?v=6" srcset="img/j-indigo-s.webp?v=6 640w, img/j-indigo.webp?v=6 1400w" sizes="(max-width: 760px) 60vw, 26vw" alt="" loading="lazy"><span>Jeans<small data-count="jeans"></small></span></a></li><li data-door="shirts"><a href="catalogue.html?cat=shirts"><img data-piece="s-navy" src="img/s-navy-s.webp?v=6" srcset="img/s-navy-s.webp?v=6 640w, img/s-navy.webp?v=6 1400w" sizes="(max-width: 760px) 60vw, 26vw" alt="" loading="lazy"><span>Shirts<small data-count="shirts"></small></span></a></li><li data-door="polos"><a href="catalogue.html?cat=polos"><img data-piece="p-black" src="img/p-black-s.webp?v=6" srcset="img/p-black-s.webp?v=6 640w, img/p-black.webp?v=6 1400w" sizes="(max-width: 760px) 60vw, 26vw" alt="" loading="lazy"><span>Polos<small data-count="polos"></small></span></a></li><li data-door="linen"><a href="catalogue.html?cat=linen"><img data-piece="l-sand" src="img/l-sand-s.webp?v=6" srcset="img/l-sand-s.webp?v=6 640w, img/l-sand.webp?v=6 1400w" sizes="(max-width: 760px) 60vw, 26vw" alt="" loading="lazy"><span>Linen<small data-count="linen"></small></span></a></li><li data-door="formals"><a href="catalogue.html?cat=formals"><img data-piece="f-green" src="img/f-green-s.webp?v=6" srcset="img/f-green-s.webp?v=6 640w, img/f-green.webp?v=6 1400w" sizes="(max-width: 760px) 60vw, 26vw" alt="" loading="lazy"><span>Formals<small data-count="formals"></small></span></a></li></ul>
+<section class="spread" data-rack="linen">
+<a class="tall" href="catalogue.html?cat=linen"><img class="cover" src="img/ph-linen-window.webp?v=6" srcset="img/ph-linen-window-m.webp?v=6 800w, img/ph-linen-window.webp?v=6 1500w" sizes="(max-width: 760px) 92vw, 40vw" alt="A man in white linen looking out of a window at the sea" loading="lazy"></a>
+<div class="side"><h2>Linen, for when it is <em>too hot</em> for anything else</h2><a class="small" href="piece.html?id=s-blue" data-piece="s-blue"><img class="cover" src="img/ph-s-blue.webp?v=6" srcset="img/ph-s-blue-m.webp?v=6 800w, img/ph-s-blue.webp?v=6 1500w" sizes="(max-width: 760px) 46vw, 23vw" alt="Pale blue band collar linen shirt on a hanger" loading="lazy"></a><p>Band collars, drawstrings and room to move.<a class="line" href="catalogue.html?cat=linen">See the linen</a></p></div>
 </section>
-<ul class="racks" aria-label="The five racks"><li><a href="catalogue.html?cat=jeans"><img src="img/j-indigo.webp?v=3" alt="" loading="lazy"><span>Jeans<small data-count="jeans"></small></span></a></li><li><a href="catalogue.html?cat=shirts"><img src="img/s-navy.webp?v=3" alt="" loading="lazy"><span>Shirts<small data-count="shirts"></small></span></a></li><li><a href="catalogue.html?cat=polos"><img src="img/p-black.webp?v=3" alt="" loading="lazy"><span>Polos<small data-count="polos"></small></span></a></li><li><a href="catalogue.html?cat=linen"><img src="img/l-sand.webp?v=3" alt="" loading="lazy"><span>Linen<small data-count="linen"></small></span></a></li><li><a href="catalogue.html?cat=formals"><img src="img/f-green.webp?v=3" alt="" loading="lazy"><span>Formals<small data-count="formals"></small></span></a></li></ul>
-<section class="wear" id="wear"><div><h2>Where are you going?</h2><div><ul class="occ"></ul><p class="occ-line" aria-live="polite"></p></div></div><ul class="outfit"></ul></section>
+<section class="wear" id="wear"><div class="panel"><div><h2>Where are you going?</h2><div><ul class="occ"></ul><p class="occ-line" aria-live="polite"></p></div></div><ul class="outfit"></ul></div><ul class="worn"></ul></section>
+<section class="denim" data-rack="jeans"><a href="catalogue.html?cat=jeans" tabindex="-1" aria-hidden="true"><img class="cover" src="img/ph-denim.webp?v=6" srcset="img/ph-denim-m.webp?v=6 800w, img/ph-denim.webp?v=6 1500w" sizes="100vw" alt="" loading="lazy"></a><div><h2>Every blue, and one <em>good</em> black</h2><a class="line" href="catalogue.html?cat=jeans">See the jeans</a></div></section>
+<section class="spread turned" data-rack="formals">
+<a class="tall" href="piece.html?id=f-suit" data-piece="f-suit"><img class="cover" src="img/ph-f-suit.webp?v=6" srcset="img/ph-f-suit-m.webp?v=6 800w, img/ph-f-suit.webp?v=6 1500w" sizes="(max-width: 760px) 92vw, 40vw" alt="A man in a black double breasted suit" loading="lazy"></a>
+<div class="side"><h2>For when the invitation <em>means</em> it</h2><a class="small" href="piece.html?id=f-navy" data-piece="f-navy"><img class="cover" src="img/ph-f-navy.webp?v=6" srcset="img/ph-f-navy-m.webp?v=6 800w, img/ph-f-navy.webp?v=6 1500w" sizes="(max-width: 760px) 46vw, 23vw" alt="Royal navy jacket with an orange tie" loading="lazy"></a><p>Jackets, a suit, and the shirt that goes under them.<a class="line" href="catalogue.html?cat=formals">See the formals</a></p></div>
+</section>
 <section class="visit" id="visit">
-<figure><img class="cover" src="img/ph-rack.webp?v=3" alt="Jackets hanging on a copper rail" loading="lazy"></figure>
-<div><div><h2>Come and try it on</h2><p>There is no checkout here. Save what you like, ask if your size is in, and we take it from there.</p><button class="btn" data-ask>Message us on WhatsApp</button></div>
-<dl class="facts"><div><dt>Address</dt><dd data-fact="address"></dd></div><div><dt>Open</dt><dd data-fact="hours"></dd></div><div><dt>Phone</dt><dd data-fact="phone"></dd></div></dl></div>
+<figure><img class="cover" src="img/ph-rack.webp?v=6" srcset="img/ph-rack-m.webp?v=6 800w, img/ph-rack.webp?v=6 1500w" sizes="(max-width: 760px) 92vw, 56vw" alt="Jackets hanging on a copper rail" loading="lazy"></figure>
+<div><div><h2>Come and try it on</h2><p>There is no checkout here. Save what you like, then come and see it in person.</p><button class="btn" data-ask>Message us on WhatsApp</button></div>
+<p class="soon">Address, opening hours and phone number are on their way.</p><dl class="facts"><div><dt>Address</dt><dd data-fact="address"></dd></div><div><dt>Open</dt><dd data-fact="hours"></dd></div><div><dt>Phone</dt><dd data-fact="phone"></dd></div></dl></div>
 </section>
 </main>
 <footer class="foot-of-page"><a class="line" href="index.html#visit">Visit us</a><p data-sample>Preview: the shop name, pieces, fabrics, sizes and photos are samples until the shop adds its own.</p></footer>
 <noscript><p>Please turn on JavaScript to browse the catalogue.</p></noscript>
-<script src="js/store.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/shared.js?v=6"></script>
+<script src="js/store.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>
